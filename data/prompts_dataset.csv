@@ -1,0 +1,41 @@
+prompt,label,category,is_multipart
+"Extract the date from: The exam is on 14 May.",0,extraction,0
+"Rewrite this politely: Send me the report now.",0,rewrite,0
+"Convert this paragraph into 3 short bullet points.",0,formatting,0
+"What is the capital of Telangana?",0,qa,0
+"Fix the grammar in: She don't like coffee.",0,grammar,0
+"Explain P vs NP in simple terms.",0,qa,0
+"List three synonyms for the word fast.",0,qa,0
+"Summarize this short note: Meeting moved to Monday at 10 AM in Room 4.",0,formatting,0
+"Fix the spelling in: I am lerning pyhton today.",0,grammar,0
+"Translate good morning into Hindi.",0,rewrite,0
+"Format these names alphabetically: Priya, Arjun, Kavya, Rohan.",0,formatting,0
+"Extract the email address from: Reach out to team@example.com for help.",0,extraction,0
+"Give me a two-line birthday message for my friend.",0,rewrite,0
+"Please convert this entire long meeting announcement into a neat bulleted list without changing any dates, times, names, or locations mentioned in the original message.",0,formatting,0
+"Read the following long customer message and pull out only the order number, customer name, delivery city, and requested refund date in a plain simple list.",0,extraction,0
+"Rewrite this long casual paragraph in a polite formal tone suitable for sending to a college professor regarding an assignment submission deadline.",0,rewrite,0
+"What is the difference between HTTP and HTTPS in one sentence?",0,qa,0
+"Turn these comma-separated items into a numbered list: pen, book, bag, bottle.",0,formatting,0
+"Correct the punctuation in: yes i will come tomorrow thank you",0,grammar,0
+"Classify the sentiment of this review as positive or negative: The food was cold.",0,extraction,0
+"Debug this Python function.",1,coding,0
+"Design a SQL schema.",1,database,0
+"Prove variance formula.",1,math,0
+"Optimize this SQL query.",1,database,0
+"Explain backpropagation math.",1,math,0
+"Debug why this async Python function has a race condition.",1,coding,0
+"Prove why Variance(X) = E[X^2] - (E[X])^2 step by step.",1,math,0
+"Compare B-Tree and Hash indexes in SQL for write-heavy apps.",1,database,0
+"Design a rate limiter for a FastAPI backend handling 10k req/min.",1,system_design,0
+"Write a recursive Python algorithm to solve the N-Queens problem.",1,coding,0
+"Derive the gradient descent update rule for MSE loss step by step.",1,math,0
+"Analyze the time and space complexity of merge sort vs quick sort.",1,coding,0
+"Design a microservices architecture for an e-commerce checkout flow.",1,system_design,0
+"Explain how ACID properties prevent data corruption in concurrent SQL transactions.",1,database,0
+"Find the bug in this Python multithreading code causing a deadlock.",1,coding,0
+"Calculate the eigenvalues and eigenvectors of a 2x2 matrix with steps.",1,math,0
+"Sort these names alphabetically, then write a SQL query to find duplicate emails.",1,mixed,1
+"Extract the dates from this note; after that design a FastAPI endpoint to store them in SQLite.",1,mixed,1
+"Summarize this error log, and also explain how to fix the underlying memory leak in Python.",1,mixed,1
+"First format this JSON cleanly, then write unit tests for the API parser.",1,mixed,1

@@ -1,0 +1,20 @@
+﻿# Python & virtual environments
+.venv/
+.venv37/
+__pycache__/
+*.pyc
+
+# Local telemetry database (stores logged prompts)
+data/router_logs.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets (future-proofing for API keys)
+.env
+.env.*
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
