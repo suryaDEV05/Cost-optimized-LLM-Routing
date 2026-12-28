@@ -1,7 +1,6 @@
 import sqlite3
 import sys
 from pathlib import Path
-from typing import Optional
 
 import requests
 from fastapi import FastAPI, HTTPException
@@ -21,7 +20,7 @@ app = FastAPI(title="TierRoute: Cost-Optimized LLM Routing Engine")
 
 class RouteRequest(BaseModel):
     prompt: str
-    override: Optional[int] = None
+    override: int | None = None
 
 
 class MultiRouteRequest(BaseModel):

@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import datetime
 from pathlib import Path
+
 from config import MODEL
 
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "router_logs.db"

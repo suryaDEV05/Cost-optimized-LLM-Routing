@@ -1,5 +1,4 @@
 import re
-from typing import List
 
 # Patterns that commonly separate distinct tasks in a single prompt
 SPLIT_PATTERN = re.compile(
@@ -29,7 +28,7 @@ def _clean_task(text: str) -> str:
     )
     return text.strip(" ,;")
 
-def decompose_prompt(prompt: str, max_tasks: int = 5) -> List[str]:
+def decompose_prompt(prompt: str, max_tasks: int = 5) -> list[str]:
     """
     Split a multi-part prompt into independent sub-tasks.
     Returns [prompt] unchanged if the prompt is already a single task.

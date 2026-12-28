@@ -1,12 +1,12 @@
 import time
-from typing import Optional
+
 import pandas as pd
 import requests
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
-from config import MODEL, CONFIDENCE_THRESHOLD, OLLAMA_CHAT_URL, DATASET_PATH
+from config import CONFIDENCE_THRESHOLD, DATASET_PATH, MODEL, OLLAMA_CHAT_URL
 from logger import log_request
 
 # 1. Load your 40-row balanced dataset (works from any directory)
@@ -20,7 +20,7 @@ model = make_pipeline(
 model.fit(df["prompt"], df["label"])
 
 
-def route_prompt(prompt: str, override: Optional[int] = None) -> dict:
+def route_prompt(prompt: str, override: int | None = None) -> dict:
     if override in (0, 1):
         return {
             "tier": override,

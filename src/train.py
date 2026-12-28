@@ -1,4 +1,5 @@
 from sklearn.linear_model import LogisticRegression
+
 from features import build_feature_table
 
 df=build_feature_table("data/prompts_dataset.csv")
