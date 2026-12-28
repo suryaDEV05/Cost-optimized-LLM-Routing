@@ -17,7 +17,7 @@ MODEL ={
         "output_cost_per_1k": 0.00,
     },
     1:{
-        "name":"deepseek-r1:8b",
+        "name":"qwen2.5:7b",
         "tier_label":"Tier 1 (Strong/Reasoning)",
         "input_cost_per_1k": 0.0025,
         "output_cost_per_1k": 0.0100,

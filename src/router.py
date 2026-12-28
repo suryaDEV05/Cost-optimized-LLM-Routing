@@ -50,30 +50,45 @@ def route_prompt(prompt: str, override: Optional[int] = None) -> dict:
 
 
 def call_ollama(model_name: str, prompt: str) -> dict:
+    # Keep Tier 1 smaller so it finishes before timeout; lower context saves RAM/VRAM
+    is_deepseek_r1 = "deepseek-r1" in model_name.lower()
+
     payload = {
         "model": model_name,
-        "keep_alive": "5m",
+        "keep_alive": "15m",
         "messages": [{"role": "user", "content": prompt}],
         "stream": False,
-        "options":{
-            "num_predict":512,
-                            },
+        "options": {
+            "num_predict": 768 if is_deepseek_r1 else 512,
+            "num_ctx": 2048,
+        },
     }
+
+    # Skip slow internal <think> loops on newer Ollama versions
+    if is_deepseek_r1:
+        payload["think"] = False
+
     print(f"Calling {model_name}...")
     start = time.time()
     response = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=180)
     response.raise_for_status()
     wall_ms = (time.time() - start) * 1000
+
     data = response.json()
+    message = data.get("message", {})
+    reply = (message.get("content") or "").strip()
+
+    # Fallback if Ollama still put everything into thinking tokens
+    if not reply and message.get("thinking"):
+        reply = message["thinking"].strip()
 
     return {
-        "reply": data["message"]["content"],
+        "reply": reply,
         "input_tokens": data.get("prompt_eval_count", 0),
         "output_tokens": data.get("eval_count", 0),
         "wall_latency_ms": round(wall_ms, 1),
         "model_latency_ms": round(data.get("total_duration", 0) / 1_000_000, 1),
     }
-
 
 if __name__ == "__main__":
     test_prompts = [
